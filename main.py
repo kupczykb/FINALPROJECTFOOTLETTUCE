@@ -80,8 +80,13 @@ def classic_mode():
     # When the loop ends, shut PyGame down cleanly.
     pygame.quit()
 
+def start_game():
+    print("NOT IMPLEMENTED YET COME BACK LATER")
+    main()
+1
 def main(): 
 # MAIN MENU
+    print()
     print("THIS GAME HAS NOT BEEN NAMED YET, REPLACE THIS LATER")
     print("MAIN MENU")
     print()
@@ -90,13 +95,16 @@ def main():
     print("3. Quit")
     selection = input("Select an option: ")
     if selection == "1":
-        print("NOT IMPLEMENTED YET COME BACK LATER")
-        # Add code to start the game here   
+        start_game()
     elif selection == "2":
         classic_mode()
     elif selection == "3":
         print("Thanks for playing!")
         exit()
-        
+    else:
+        print("Invalid selection. Please try again.")
+        print()
+        main()  # Restart the menu if the input is invalid
+
 if __name__ == '__main__': 
-    main() 
+    main()
