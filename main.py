@@ -118,11 +118,33 @@ def start_game():
         print("0. Quit to MAIN MENU (PROGRESS WILL BE LOST!)")
         selection = input("Select an option: ")
         if selection == "1":
+            print() #blank line
             print("OPTION 1 NOT IMPLEMENTED YET")
+
         elif selection == "2":
-            print("OPTION 2 NOT IMPLEMENTED YET")
+            print() #blank line
+            print("You enter the freezer. You hear something moving.")
+            if "Lettuce Evidence" in evidence:
+                print("You find a second container of suspicious lettuce.")
+                print("There is a note that reads: 'THE TRUTH IS OUT' attached to it.")
+                if "Freezer Note" not in evidence:
+                    evidence.append("Freezer Note")
+            else:
+                print("You find nothing particularly suspicious. Maybe check the kitchen first.")
+
         elif selection == "3":
-            print("OPTION 3 NOT IMPLEMENTED YET")
+            print() #blank line
+            print("You enter the storage room. There are boxes everywhere.")
+            if "Shoe Print" in evidence:
+                print("You notice shoe prints on the floor.")
+                print("They lead to a box containing Suspicious shoes.")
+                if "Suspicious Shoes" not in inventory:
+                    inventory.append("Suspicious Shoes")
+                    print("You take the shoes and put them in your inventory.")
+            else:
+                print("You hear strange noises from behind the boxes.")
+                print("You should investigate the floor in the kitchen.")
+
         elif selection == "4":
             print() #blank line
             print("You enter the manager's office. The manager is not inside.")
