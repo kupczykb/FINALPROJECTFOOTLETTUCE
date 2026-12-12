@@ -1,8 +1,15 @@
-# Both of these imports are for classic mode, and should not impact normal gameplay
+# The first two imports are for classic mode, and should not impact normal gameplay
 import os
 import pygame
+import random
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+TOTAL_MEMES = 10
+INTERNET_MEMES_LOWER = 1
+INTERNET_MEMES_UPPER = 5
+FILE_MEMES_LOWER = 5
+FILE_MEMES_UPPER = 9
 
 def classic_mode():
     pygame.init()                                      # Start PyGame so we can use it
@@ -81,24 +88,166 @@ def classic_mode():
     pygame.quit()
 
 def start_game():
-    print("NOT IMPLEMENTED YET COME BACK LATER")
-    main()
-1
+    print() #clean line
+    print("THE DATE IS JULY 15, 2012")
+    print("THE LOCATION IS 41.5204058° N, 81.4542380° W")    
+    print("YOU ARE AN EMPLOYEE AT THE BURGER KING IN MAYFIELD HEIGHTS, OHIO")
+    print("""
++-----------------------------------+
+|                                   |
+|          BURGER KING              |
+|                                   |
++-----------------------------------+""")
+    print("YOU ARE IN THE KITCHEN, AND YOU NOTICE SOMETHING STRANGE")
+    print("YOUR MISSION: INVESTIGATE THE SUSPICIOUS LETTUCE")
+
+    evidence = []
+    inventory = []
+    memes = []    
+    game_over = False
+
+    while game_over == False: #MAIN GAME LOOP
+        # MAIN MENU
+        print()
+        print("CHOOSE A LOCATION TO INVESTIGATE:")
+        print()
+        print("1. Kitchen")
+        print("2. Freezer")
+        print("3. Storage Room")
+        print("4. Manager's Office")
+        print("0. Quit to MAIN MENU (PROGRESS WILL BE LOST!)")
+        selection = input("Select an option: ")
+        if selection == "1":
+            print("OPTION 1 NOT IMPLEMENTED YET")
+        elif selection == "2":
+            print("OPTION 2 NOT IMPLEMENTED YET")
+        elif selection == "3":
+            print("OPTION 3 NOT IMPLEMENTED YET")
+        elif selection == "4":
+            print() #blank line
+            print("You enter the manager's office. The manager is not inside.")
+            print("You notice an eMachines eOne computer and an old TV on the desk.")
+            print("What do you do?")
+            print() #blank line
+            print("1. Search the computer for evidence")
+            print("2. Search the desk for evidence")
+            print("3. Search the TV for evidence")
+            print("Any other key: Leave the office")
+            off_selection = input("Select an option: ")
+            if off_selection == "1":
+                print() #blank line
+                print("You turn on the computer. After waiting approximately 6.7 minutes for it to boot, you find it has no password.")
+                print("What do you search first?")
+                print("1. Get on the internet")
+                print("2. Search the boss's email")
+                print("3. Search the boss's desktop for files")
+                print("Any other key: Leave the computer")
+                pc_selection = input("Select an option: ")
+                if pc_selection == "1":
+                    print() #blank line
+                    print("You launch Internet Explorer and YouTube opens. A meme starts playing")
+                    meme = select_meme(0)
+                    if meme == 1:
+                        print("NEVER GONNA GIVE YOU UP, NEVER GONNA LET YOU DOWN, NEVER GONNA RUN AROUND AND DESERT YOU")
+                        if "Rick Roll" not in memes:
+                            memes.append("Rick Roll")
+                    elif meme == 2:
+                        print("I'M IN ME MUM'S CAR, VROOM VROOM")
+                        if "Vine" not in memes:
+                            memes.append("Vine")       
+                    elif meme == 3:
+                        print("You see a video of a cat flying through space with a rainbow trail. You realize this is the famous Nyan Cat meme.")
+                        if "Nyan Cat" not in memes:
+                            memes.append("Nyan Cat")        
+                    elif meme == 4:
+                        print("You see a video of a man agressively dancing to Drogostea Din Tei by O-Zone. You realize this is the famous Numa Numa meme.") 
+                        if "Numa Numa" not in memes:
+                            memes.append("Numa Numa")
+                    elif meme == 5:
+                        print("Internet Explorer crashes immediately.")
+                        if "Internet Explorer" not in memes:
+                            memes.append("Internet Explorer")  
+                elif pc_selection == "2":
+                    print() #blank line
+                    print("You find an email from the boss to a mysterious person named 'Lettuce'.")
+                    print("The email reads: 'I have the lettuce. I will be at the Burger King in Mayfield Heights, Ohio on July 15, 2012 at 3:00 PM. Bring the money.'")
+                    if "Email from Boss" not in evidence:
+                        evidence.append("Email from Boss")
+                elif pc_selection == "3":
+                    print() #blank line
+                    print("You find a folder on the desktop called 'HIGHLY IMPORTANT DOCUMENTS'. You open it and find a meme.")
+                    meme = select_meme(1)
+                    if meme == 5:
+                        print("The entire computer crashes and you see the infamous Blue Screen of Death.") 
+                        if "Blue Screen of Death" not in memes:
+                            memes.append("Blue Screen of Death")
+                    elif meme == 6:
+                        print("You find a photo of the infamous Trollface meme.")
+                        if "Trollface" not in memes:
+                            memes.append("Trollface")
+                    elif meme == 7:
+                        print("You find a photo of a Shiba Inu dog with a funny expression. You realize this is the famous Doge meme.")
+                        if "Doge" not in memes:
+                            memes.append("Doge")
+                    elif meme == 8:
+                        print("You find a photo of an old man holding a coffee mug with a painful expression. You realize this is the famous Hide the Pain Harold meme.")
+                        if "Hide the Pain Harold" not in memes:
+                            memes.append("Hide the Pain Harold")
+                    elif meme == 9:
+                        print("You find a photo of a girl looking at the camera as a house is burning behind her with the caption 'ME WHEN THE LETTUCE RUNS OUT'. You realize this is the famous Disaster Girl meme.")
+                        if "Disaster Girl" not in memes:
+                            memes.append("Disaster Girl")
+                else:
+                    print() #blank line
+                    print("You leave the computer.")
+
+            elif off_selection == "2":
+                print() #blank line
+                print("You find an employee report that mentions a suspicious lettuce incident. It also seems to use the number 4 a whole lot.")
+                if "Employee Report" not in evidence:
+                    evidence.append("Employee Report")
+            elif off_selection == "3":
+                print() #blank line
+                print("You find that the TV is tuned to CHAN. 4, but nothing else of interest. You leave the office.")
+            else:
+                print() #blank line                
+                print("You leave the office.")
+
+        elif selection == "0":
+            game_over = True
+        else:
+            print("Invalid selection. Please try again.")
+            print()
+        print("Evidence collected:", evidence)
+        print("Inventory:", inventory)
+        print("Memes:", memes)
+        if len(memes) == TOTAL_MEMES:
+            print("You have collected all the memes! Congratulations!")
+
+    main()  # Return to main menu on exit or game over
+
+def select_meme(website): #randomly selects a meme when searching the manager's computer with randint, if website is zero, it selects between youtube memes
+    if website == 0:
+        meme = random.randint(INTERNET_MEMES_LOWER, INTERNET_MEMES_UPPER)
+    else:
+        meme = random.randint(FILE_MEMES_LOWER, FILE_MEMES_UPPER)
+    return meme
+
 def main(): 
 # MAIN MENU
     print()
-    print("THIS GAME HAS NOT BEEN NAMED YET, REPLACE THIS LATER")
+    print("THE FOOT LETTUCE FILES")
     print("MAIN MENU")
     print()
     print("1. Start Game")
     print("2. CLASSIC MODE :D")
-    print("3. Quit")
+    print("0. Quit")
     selection = input("Select an option: ")
     if selection == "1":
         start_game()
     elif selection == "2":
         classic_mode()
-    elif selection == "3":
+    elif selection == "0":
         print("Thanks for playing!")
         exit()
     else:
