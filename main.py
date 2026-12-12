@@ -122,6 +122,8 @@ def start_game():
         selection = input("Select an option: ")
         if selection == "1":
             print() #blank line
+            ascii_art(2) #kitchen ascii art
+            print() #blank line
             print("You enter the kitchen. You notice a suspicious smell and a bin of lettuce sitting in the corner...")
             print("What do you do?")
             print() #blank line
@@ -151,6 +153,8 @@ def start_game():
 
         elif selection == "2":
             print() #blank line
+            ascii_art(3) #freezer ascii art
+            print() #blank line
             print("You enter the freezer. You hear something moving.")
             if "Lettuce Evidence" in evidence:
                 print("You find a second container of suspicious lettuce.")
@@ -161,6 +165,8 @@ def start_game():
                 print("You find nothing particularly suspicious. Maybe check the kitchen first.")
 
         elif selection == "3":
+            print() #blank line
+            ascii_art(4) #storage room ascii art
             print() #blank line
             print("You enter the storage room. There are boxes everywhere.")
             if "Shoe Print" in evidence:
@@ -174,6 +180,8 @@ def start_game():
                 print("You should investigate the floor in the kitchen.")
 
         elif selection == "4":
+            print() #blank line
+            ascii_art(5) #manager's office ascii art
             print() #blank line
             print("You enter the manager's office. The manager is not inside.")
             print("You notice an eMachines eOne computer and an old TV on the desk.")
@@ -290,6 +298,7 @@ def start_game():
                     print("'You weren't supposed to find that...'")
                     print("YOU FOUND THE FOOT LETTUCE CONSPIRACY!")
                     print("Congratulations! You have solved the mystery of the suspicious lettuce!")
+                    ascii_art(1) #winning ascii art
                     game_over = True
                 else:
                     print() #blank line
@@ -309,8 +318,140 @@ def select_meme(website): #randomly selects a meme when searching the manager's 
         meme = random.randint(FILE_MEMES_LOWER, FILE_MEMES_UPPER)
     return meme
 
+def ascii_art(scene): #generates ascii art when called
+    if scene == 1: #Winning
+        print(r"""
+              ___________
+             '._==_==_=_.'
+             .-\:      /-.
+            | (|:.     |) |
+             '-|:.     |-'
+               \::.    /
+                '::. .'
+                  ) (
+                _.' '._
+               `"""""""`
 
+       You're Winner! Conglaturation!
+(Yes, this is in fact two more meme references :D)
+    """)
+    elif scene == 2: #kitchen ascii art
+        print(r"""
+     BURGER KING  -  KITCHEN
+  ================================
+  |  F L A M E   B R O I L E |
+  |  [======================] |
+  |     __   __   __   __     |
+  |    |==| |==| |==| |==|    |
+  |    |__| |__| |__| |__|    |
+  |       \  /    \  /         |
+  |        \/      \/          |
+  |                             |
+  |  [sink]    [prep]   [fryer]|
+  |   ____      ______   (___) |
+  |  |____|    |      |  |___| |
+  |                             |
+  |  Lettuce bin                |
+  |  /=============\            |
+  | |   ~  ~  ~  ~  |           |
+  | | ~  ~  ~  ~   ~|           |
+  | | ~  ~  ~  ~  ~ |           |
+  | |_______________|           |
+  |                             |
+  ================================
+    """) 
+    elif scene == 3: #freezer ascii art
+        print(r"""
+     ____________________________________
+    /                                    /|
+   /       COMMERCIAL WALK-IN FREEZER   / |
+  /____________________________________/  |
+  |  F   R   E   E   Z   E   R        |  |
+  |====================================|  |
+  ||  [Shelf]   [Shelf]   [Shelf]     ||  |
+  ||  [ box ]   [ box ]   [ case ]    ||  |
+  ||  [====]    [====]    [====]      ||  |
+  ||                                  ||  |
+  ||  [ tray ]  [ tray ]  [ crate ]   ||  |
+  ||  [====]    [====]    [====]      ||  |
+  ||                                  ||  |
+  ||       /================\        ||  |
+  ||      /  \  \  \  \  \  \        ||  |
+  ||     |    COLD STORAGE            ||  |
+  ||      \  /  /  /  /  /  /        ||  |
+  |====================================|  |
+  |  O  |  [ -18 C ]  |  H            | /
+  |_____|___________|____|_____________|/
+              |||||||||
+            """)     
+    elif scene == 4: #storage room ascii art
+        print(r"""
+          STORAGE ROOM
+  ================================
+  ||  |//////////////////////|  ||
+  ||  |                     |  ||
+  ||  |====================|  ||
+  ||  | [#####] [#####]    |  ||
+  ||  |  |___|   |___|     |  ||
+  ||  | [ box ] [ box ]    |  ||
+  ||  |  |___|   |___|     |  ||
+  ||  |====================|  ||
+  ||  | [_____] [_____]    |  ||
+  ||  | |     | |     |    |  ||
+  ||  | | BOX | | BOX |    |  ||
+  ||  | |_____| |_____|    |  ||
+  ||========================|  ||
+  ||  ____  ____  ____     |  ||
+  || |    ||    ||    |    |  ||
+  || | BOX|| BOX|| BOX|    |  ||
+  || |____||____||____|    |  ||
+  ||  ____  __________     |  ||
+  || |    ||          |    |  ||
+  || | BOX||  LARGE   |    |  ||
+  || |____||  BOX     |    |  ||
+  ||       |__________|    |  ||
+  ================================
+            """)      
+    elif scene == 5: #manager's office ascii art
+        print(r"""
+          __________________
+         /                  \
+        /                    \
+       |   _________________ |
+       |  |                 | |
+       |  |                 | |
+       |  |                 | |
+       |  |_________________| |
+       |______________________|
+         /  |            |  \
+        /___|            |___\
+             \__________/
 
+        ====================
+
+              
+             .-----------.
+            /            \
+           |  __________  |
+           | |          | |
+           | | [  ][ ]  | |
+           | |__________| |
+           |eMachines eOne|
+           |______________|
+           | [POWER] [ ) ]|
+           '=============='
+                 ||
+        ______________________
+       /                      \
+      |      /  \  /  \       |
+      |=====|____||____|======|
+      |                      |
+      |======================|
+      |      |          |      |
+      |      |          |      |
+      |______|          |______|
+              DESK          
+            """)
 def main(): 
 # MAIN MENU
     print()
