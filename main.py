@@ -1,15 +1,18 @@
 # The first two imports are for classic mode, and should not impact normal gameplay
+#Lines 3,4, and 7 can be commented out or removed to run without PYGame, but classic mode will not work.
 import os
 import pygame
 import random
 
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-TOTAL_MEMES = 10
-INTERNET_MEMES_LOWER = 1
-INTERNET_MEMES_UPPER = 5
-FILE_MEMES_LOWER = 5
-FILE_MEMES_UPPER = 9
+EMACHINE_BOOT_TIME = 6.7 #minutes, how long it takes for the eMachines eOne in the manager's office to boot up
+TOTAL_MEMES = 10 #total number of memes in the game, used to determine if the player has collected all of them
+INTERNET_MEMES_LOWER = 1 #lower bound for random.randint when selecting a meme from the internet
+INTERNET_MEMES_UPPER = 5 #upper bound for random.randint when selecting a meme from the internet
+FILE_MEMES_LOWER = 5 #lower bound for random.randint when selecting a meme from the manager's computer
+FILE_MEMES_UPPER = 9 #upper bound for random.randint when selecting a meme from the manager's computer
+EVIDENCE_REQUIRED_TO_MGR = 4 #number of pieces of evidence required to confront the manager
 
 def classic_mode():
     pygame.init()                                      # Start PyGame so we can use it
@@ -29,7 +32,7 @@ def classic_mode():
 
     # A "rect" is a rectangle that holds the position and size of an image.
     # We use rects to know where to draw images and to detect mouse clicks.
-    click_rect = click_img.get_rect(topleft=(150, 30))   # Pete sits near the top of the window
+    click_rect = click_img.get_rect(topleft=(150, 30))   # lettuce sits near the top of the window
     logo_rect = logo_img.get_rect(topleft=(180, 740))    # Logo sits below the text
 
     # === GAME VARIABLES ===
@@ -49,7 +52,7 @@ def classic_mode():
                 running = False                        # Player clicked the X to close the window
 
             if event.type == pygame.MOUSEBUTTONDOWN:
-                # Did the player click on Pete?
+                # Did the player click on the lettuce?
                 # collidepoint checks if the mouse position is inside the rect.
                 if click_rect.collidepoint(event.pos):
                     score = score + ppc                # Reward the player with ppc points
@@ -107,7 +110,7 @@ def start_game():
     game_over = False
 
     while game_over == False: #MAIN GAME LOOP
-        # MAIN MENU
+        # GAME MENU
         print()
         print("CHOOSE A LOCATION TO INVESTIGATE:")
         print()
@@ -119,7 +122,32 @@ def start_game():
         selection = input("Select an option: ")
         if selection == "1":
             print() #blank line
-            print("OPTION 1 NOT IMPLEMENTED YET")
+            print("You enter the kitchen. You notice a suspicious smell and a bin of lettuce sitting in the corner...")
+            print("What do you do?")
+            print() #blank line
+            print("1. Inspect the lettuce")
+            print("2. Inspect the floor")
+            print("3. Ask your coworkers about suspicious activity")
+            print("Any other key: Leave the kitchen")            
+            kitchen_selection = input("Select an option: ")
+            if kitchen_selection == "1":
+                print() #blank line
+                print("You inspect the lettuce and notice that it has a strange smell and some signs of possible fungus.")
+                print("You find a mysterious note attached to the lettuce that reads: 'REMEMBER: 1 in 6 PEOPLE WASH THEIR HANDS'.")
+                if "Lettuce Evidence" not in evidence:
+                    evidence.append("Lettuce Evidence")
+            elif kitchen_selection == "2":
+                print() #blank line
+                print("You inspect the floor and notice some suspicious shoe prints leading to the storage room.")
+                if "Shoe Print" not in evidence:
+                    evidence.append("Shoe Print")
+            elif kitchen_selection == "3":
+                print() #blank line
+                print("You ask your coworkers about suspicious activity, but he nervously looks around before answering.")
+                print("'I saw something... but I never saw nothing'. He refuses to say anything else.")        
+            else:
+                print() #blank line
+                print("You leave the kitchen.")
 
         elif selection == "2":
             print() #blank line
@@ -158,7 +186,7 @@ def start_game():
             off_selection = input("Select an option: ")
             if off_selection == "1":
                 print() #blank line
-                print("You turn on the computer. After waiting approximately 6.7 minutes for it to boot, you find it has no password.")
+                print(f"You turn on the computer. After waiting approximately {EMACHINE_BOOT_TIME} minutes for it to boot, you find it has no password.")
                 print("What do you search first?")
                 print("1. Get on the internet")
                 print("2. Search the boss's email")
@@ -245,6 +273,32 @@ def start_game():
         print("Memes:", memes)
         if len(memes) == TOTAL_MEMES:
             print("You have collected all the memes! Congratulations!")
+        if "Lettuce Evidence" in evidence and "Shoe Print" in evidence:
+            print("You're beginning to piece together the mystery of the suspicious lettuce. Keep investigating!")      
+        if len(evidence) >= EVIDENCE_REQUIRED_TO_MGR and "Suspicious Shoes" in inventory:
+            print("You have collected enough evidence to confront the manager about the suspicious lettuce incident.")
+            print("What do you do?")
+            print() #blank line
+            print("1. Confront your manager")
+            print("Any other key: Keep investigating")
+            mgr_selection = input("Select an option: ")
+            if mgr_selection == "1":
+                print() #blank line
+                print("You confront your manager about the suspicious lettuce incident.")
+                if "Freezer Note" in evidence and "Employee Report" in evidence:
+                    print("He looks nervous and tries to deny everything, but you present the evidence you have collected.")
+                    print("'You weren't supposed to find that...'")
+                    print("YOU FOUND THE FOOT LETTUCE CONSPIRACY!")
+                    print("Congratulations! You have solved the mystery of the suspicious lettuce!")
+                    game_over = True
+                else:
+                    print() #blank line
+                    print("'I don't know what you're talking about...'")
+                    print("He laughs and sends you back to work.")
+                    print("You need more evidence!")
+            else:
+                print() #blank line
+                print("You decide to keep investigating")    
 
     main()  # Return to main menu on exit or game over
 
@@ -254,6 +308,8 @@ def select_meme(website): #randomly selects a meme when searching the manager's 
     else:
         meme = random.randint(FILE_MEMES_LOWER, FILE_MEMES_UPPER)
     return meme
+
+
 
 def main(): 
 # MAIN MENU
